@@ -172,9 +172,9 @@ const VISUAL_TIERS = {
         <span class="crown-sparkles">✨</span>
         <span class="result-emoji">🥩✨</span>
       </div>`,
-    description: `🏆 Perfection achieved! Your arrosticino has transcended mortal gastronomy. 
-      The Bernoulli optimal has been reached — S·M utility is maximized.
-      Microeconomic theory says this is <strong>Pareto optimal</strong>.`
+    description: `🏆 <strong>Mannaggia la Madonna, so' perfette!</strong> Le tue rustèlle hanno raggiunte la perfezione assoluta. 
+      L'ottimo de Bernoulli è stato toccate co' 'na mane sola. La teoria microeconomica dice che ste rustèlle so' 
+      <strong>Pareto ottimali</strong> — nun se po' fa' de meglio manco a volerlo.`
   },
   good: {
     min: 50,
@@ -182,9 +182,9 @@ const VISUAL_TIERS = {
       <div class="tier-good">
         <span class="result-emoji">🍢😋</span>
       </div>`,
-    description: `👍 Respectable utility detected. Your arrosticino is adequately prepared — 
-      but there's room for improvement on the utility frontier. 
-      Consider adjusting your temperature toward T=200°C.`
+    description: `👍 <strong>Bbòne, ma nun è che sei Escoffier.</strong> Le rustèlle so' passabili — se le magnasse pure nonno, 
+      ma co' la faccia storta. Ce vòle ancora n'po' de lavoro su la furnacèlle. 
+      Prova ad avvicinà la temperatura a T=200°C, ché la brace nun aspetta.`
   },
   bad: {
     min: 1,
@@ -192,8 +192,9 @@ const VISUAL_TIERS = {
       <div class="tier-bad">
         <span class="result-emoji">🍡😢</span>
       </div>`,
-    description: `⚠️ Marginal utility is dangerously low. Your arrosticino is suffering. 
-      Either over-cooked, under-turned, or poorly timed. Immediate recalibration recommended.`
+    description: `⚠️ <strong>Gesù bbello, che roba.</strong> L'utilità marginale è pericolosamente bbassa. 
+      Ste rustèlle fanno pena — o le hai còtte troppo, o troppo poco, o le hai girate comme un pazzo. 
+      Torna a 200 gradi e nun rompere più.`
   },
   catastrophic: {
     min: 0,
@@ -201,13 +202,13 @@ const VISUAL_TIERS = {
       <div class="tier-catastrophic" style="display:flex;align-items:center;gap:12px">
         <span class="result-emoji">🔥💀🔥</span>
         <div class="catastrophic-banner">
-          <h2>⚡ CATASTROPHIC CULINARY FAILURE ⚡</h2>
-          <p>Utility = 0 · Your arrosticino is a pile of charcoal</p>
+          <h2>⚡ DISASTRO CULINARIO TOTALE ⚡</h2>
+          <p>Utilità = 0 · Le rustèlle so' diventate carbone puro</p>
         </div>
       </div>`,
-    description: `💀 Zero utility. The arrosticino is gone. Not "slightly overdone" — 
-      <strong>ash</strong>. The econometric model has spoken. This is a global minimum.
-      Also possibly a crime in Abruzzo.`
+    description: `💀 <strong>MANNAGGIA A MAMMETA E A CHI T'HA FATTO!</strong> Utilità zero. Le rustèlle nun esistono più — 
+      nun so' "un po' bruciate", so' <strong>cenere</strong>. Il modello econometrico ha parlato e ha detto 
+      che hai combinato un disastro. Questo è un crimine contro l'Abruzzo, la pecora e tutta la gente de Pescara.`
   }
 };
 
@@ -240,22 +241,22 @@ function updateScoreUI(utility) {
   const pct = Math.min((utility / 150) * 100, 100);
   bar.style.width = pct + '%';
 
-  // Color & tier label
+  // Colore & etichetta livello
   if (utility >= 120) {
     bar.style.background = 'linear-gradient(90deg, #ff9500, #ffd700)';
-    tierLabel.textContent = '🏆 Legendary';
+    tierLabel.textContent = '🏆 Leggendarie!';
     tierLabel.style.color = '#ffd700';
   } else if (utility >= 50) {
     bar.style.background = 'linear-gradient(90deg, #ff6b35, #ffc857)';
-    tierLabel.textContent = '⭐ Good Zone';
+    tierLabel.textContent = '⭐ Zona Bbona';
     tierLabel.style.color = '#ffc857';
   } else if (utility >= 1) {
     bar.style.background = 'linear-gradient(90deg, #ff4500, #ff6b35)';
-    tierLabel.textContent = '⚠️ Poor Zone';
+    tierLabel.textContent = '⚠️ Zona de Miseria';
     tierLabel.style.color = '#ff6b35';
   } else {
     bar.style.background = 'linear-gradient(90deg, #8b0000, #ff0000)';
-    tierLabel.textContent = '💀 Zero Utility';
+    tierLabel.textContent = '💀 Catastrofe!';
     tierLabel.style.color = '#ff4444';
   }
 
@@ -280,9 +281,9 @@ function animateNumber(el, from, to, duration) {
 // ── Pills Update ───────────────────────────────────────────────────
 
 function updatePills() {
-  document.getElementById('pill-T').textContent = `T=${state.T}°C`;
-  document.getElementById('pill-t').textContent = `t=${state.t}min`;
-  document.getElementById('pill-N').textContent = `N=${state.N}`;
+  document.getElementById('pill-T').textContent = `Calore=${state.T}°C`;
+  document.getElementById('pill-t').textContent = `Tempe=${state.t}min`;
+  document.getElementById('pill-N').textContent = `Girate=${state.N}`;
 }
 
 // ── Formula Display ────────────────────────────────────────────────
@@ -296,7 +297,7 @@ function updateFormulaDisplay() {
   const T = state.T;
   const t = state.t;
   const N = state.N;
-  const formula = `U = ${S} × max(0, ${M} − 0.1(${T}−200)² − 2(${t}−8)² − 15(${N}−1)²)`;
+  const formula = `U = ${S} × max(0, ${M} − 0.1(${T}−200)² − 2(${t}−8)² − 15(${N}−1)²)  →  Se esce zero, hai sbagliato tutto.`;
   document.getElementById('formula-display').textContent = formula;
 }
 
@@ -439,7 +440,7 @@ function shareResult() {
 function showToast() {
   const toast = document.getElementById('share-toast');
   toast.classList.remove('hidden');
-  setTimeout(() => toast.classList.add('hidden'), 3000);
+  setTimeout(() => toast.classList.add('hidden'), 3500);
 }
 
 // ── Load from URL Params ───────────────────────────────────────────
