@@ -15,7 +15,7 @@
 
 ## 🐑 What is this?
 
-A fully interactive **microeconomic utility optimizer** that treats the preparation of [Arrosticini](https://en.wikipedia.org/wiki/Arrosticini) — the legendary lamb skewers from **Abruzzo, Italy** — as a rigorous mathematical optimization problem.
+A fully interactive **microeconomic utility optimizer** that treats the preparation of [Arrosticini](https://en.wikipedia.org/wiki/Arrosticini) — the legendary sheep skewers from **Abruzzo, Italy** — as a rigorous mathematical optimization problem.
 
 Slide the controls, watch the utility score update in real-time, and discover whether your cooking choices are **Pareto-optimal** or a **Catastrophic Culinary Failure**.
 
@@ -38,7 +38,7 @@ Built with love, econometric rigor, and a deep respect for the *furnacèlle* (th
 
 ## 📐 The Math
 
-The core econometric utility function:
+The core economic utility function:
 
 $$U(T, t, N, S, M) = S \cdot \max\left(0,\ M - 0.1(T-200)^2 - 2(t-8)^2 - 15(N-1)^2\right)$$
 
