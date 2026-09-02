@@ -1,5 +1,5 @@
 ﻿# 🔥 Arrosticini Utility Optimizer
-### *Econometric Gastronomy — Abruzzo Edition*
+### *Economic Gastronomy — Abruzzo Edition*
 
 [![Live Demo](https://img.shields.io/badge/🌍%20Live%20Demo-arrosticini--optimizer.onrender.com-ff6b35?style=for-the-badge)](https://arrosticini-optimizer.onrender.com)
 [![Python](https://img.shields.io/badge/Python-Flask-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://flask.palletsprojects.com/)
@@ -8,8 +8,11 @@
 
 ---
 
-> **"Prima de còce — comme Dio cummanne."**
-> *"Before cooking — as God commands."* — Ancient Abruzzese wisdom
+
+
+> **"La gatte prescialóre fa li gattine cicàte."**
+> *"The hasty cat makes blind kittens."* — Ancient Abruzzese wisdom on the importance of patience at the furnacèlle.
+
 
 ---
 
